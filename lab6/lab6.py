@@ -51,7 +51,6 @@ def get_db():
                        [(i, 900 + i * 3) for i in range(1, 11)])
     return db
 
-
 @bp.route('/lab6/')
 def main():
     return render_template('lab6/lab6.html', login=current_login())

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block lab %}Лабораторная работа 6{% endblock %}
+{% block script %}
+<link rel="stylesheet" href="{{ url_for('lab6.static', filename='lab6.css') }}">
+<script defer src="{{ url_for('lab6.static', filename='lab6.js') }}"></script>
+{% endblock %}
+{% block main %}
+<section class="office-page" id="office-page"
+         data-api="{{ url_for('lab6.api') }}" data-login="{{ login }}">
+    <h1>Список кабинетов</h1>
+    {% if login %}
+        <p>Вы вошли как: <b>{{ login }}</b></p>
+    {% else %}
+        <p>Для аренды кабинета необходимо авторизоваться.</p>
+    {% endif %}
+    <ul id="office-list"></ul>
+    <p class="office-total">Общая стоимость вашей аренды: <span id="total">0</span> руб.</p>
+</section>
+{% endblock %}

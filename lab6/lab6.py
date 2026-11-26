@@ -3,8 +3,35 @@ import sqlite3
 from contextlib import closing
 from flask import Blueprint, current_app, render_template, request, session
 
-lab6 = Blueprint('lab6', __name__, template_folder='templates',
+bp = Blueprint('lab6', __name__, template_folder='templates',
                  static_folder='static/lab6', static_url_path='/lab6/static')
+
+
+def current_login():
+    """Логин из сессии lab6 или из авторизации предыдущих лабораторных."""
+    login = session.get('login')
+    if login:
+        return login
+
+    # Лабораторная №5: пользователь хранится в PostgreSQL.
+    if session.get('lab5_user_id'):
+        try:
+            from lab5.routes import current_user
+            user = current_user()
+        except Exception:
+            user = None
+        if user:
+            return user['login']
+
+    # Лабораторная №4: пользователи хранятся в памяти процесса.
+    user_id = session.get('user_id')
+    if user_id:
+        from lab4.routes import users
+        user = next((u for u in users if u['id'] == user_id), None)
+        if user:
+            return user['login']
+
+    return ''
 
 
 def get_db():
@@ -25,12 +52,12 @@ def get_db():
     return db
 
 
-@lab6.route('/lab6/')
+@bp.route('/lab6/')
 def main():
-    return render_template('lab6/lab6.html', login=session.get('login', ''))
+    return render_template('lab6/lab6.html', login=current_login())
 
 
-@lab6.route('/lab6/json-rpc-api/', methods=['POST'])
+@bp.route('/lab6/json-rpc-api/', methods=['POST'])
 def api():
     data = request.get_json(silent=True)
     rpc_id = data.get('id') if isinstance(data, dict) else None
@@ -55,7 +82,7 @@ def api():
     if method not in ('booking', 'cancellation'):
         return error(-32601, 'Method not found')
 
-    login = session.get('login')
+    login = current_login()
     if not login:
         return error(1, 'Unauthorized')
 

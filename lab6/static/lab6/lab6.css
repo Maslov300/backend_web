@@ -1,0 +1,12 @@
+.office-page { max-width: 850px; margin: 24px auto; padding: 20px; color: #222; }
+.office-page h1 { text-align: center; }
+#office-list { list-style: none; padding: 0; }
+#office-list li { display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 10px; padding: 12px;
+    margin-bottom: 8px; border: 1px solid #ccc; border-radius: 5px; }
+#office-list .available { background: #eaf6ec; }
+#office-list .occupied { background: #fff0e1; }
+#office-list button { margin: 2px 4px; padding: 7px 12px;
+    border: 1px solid #777; border-radius: 4px; cursor: pointer; }
+#office-list button:hover { background: #ddd; }
+.office-total { font-weight: bold; padding: 12px; border-top: 1px solid #aaa; }

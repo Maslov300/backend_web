@@ -54,6 +54,7 @@ async function getOfficeList() {
     document.getElementById('total').textContent = total;
 }
 
+
 async function changeOffice(method, number) {
     try {
         const data = await rpc(method, number);

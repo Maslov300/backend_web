@@ -38,6 +38,12 @@
         height: 90px;
         resize: vertical;
     }
+
+    .error-message {
+        color: red;
+        min-height: 18px;
+        margin-bottom: 8px;
+    }
 </style>
 {%- endblock %}
 
@@ -78,6 +84,7 @@
         Описание:
         <textarea id="description"></textarea>
     </label><br>
+    <div id="errors" class="error-message"></div>
     <button onclick="sendFilm()">ОК</button>
     <button onclick="cancel()">Отмена</button>
 </div>

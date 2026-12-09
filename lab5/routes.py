@@ -18,7 +18,7 @@ def db_connect():
         port=int(os.environ.get('LAB5_DB_PORT', '5432')),
         dbname=os.environ.get('LAB5_DB_NAME', 'matvey_mavrin_knowledge_base'),
         user=os.environ.get('LAB5_DB_USER', 'matvey_mavrin_knowledge_base'),
-        password=os.environ.get('LAB5_DB_PASSWORD', ''),
+        password=os.environ.get('LAB5_DB_PASSWORD', '123qwe'),
         connect_timeout=5,
     )
 

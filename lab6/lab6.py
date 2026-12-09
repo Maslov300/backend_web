@@ -11,12 +11,8 @@ bp = Blueprint('lab6', __name__, template_folder='templates',
 
 
 def db_connect():
-    """Подключиться к той же PostgreSQL-базе, что и в лабораторной №5.
+    """Подключиться к той же PostgreSQL-базе, что и в лабораторной №5."""
 
-    Параметры берутся из тех же переменных окружения (LAB5_DB_*), которые
-    задаются на хостинге в /etc/backend_web.env, поэтому отдельные креды
-    для lab6 не нужны.
-    """
     return psycopg2.connect(
         host=os.environ.get('LAB5_DB_HOST', '127.0.0.1'),
         port=int(os.environ.get('LAB5_DB_PORT', '5432')),

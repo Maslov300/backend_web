@@ -81,4 +81,4 @@ flask --app app --debug run
 
 *Дата: 26.11.2026*
 
-Страница `/lab6/` и JSON-RPC-метод `/lab6/json-rpc-api/` (Blueprint `lab6`, шаблон `lab6/templates/lab6/lab6.html`, статика `lab6/static/lab6/`). Список кабинетов хранится в SQLite `instance/offices.sqlite3` и создаётся автоматически при первом запросе.
+Страница `/lab6/` и JSON-RPC-метод `/lab6/json-rpc-api/` (Blueprint `lab6`, шаблон `lab6/templates/lab6/lab6.html`, статика `lab6/static/lab6/`). Список кабинетов хранится в той же PostgreSQL-базе, что и лабораторная №5 (переменные окружения `LAB5_DB_*`): таблица `offices` создаётся и наполняется десятью кабинетами автоматически при первом запросе, поэтому дополнительные креды и ручные шаги на сервере не нужны.

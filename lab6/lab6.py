@@ -1,10 +1,62 @@
-from pathlib import Path
-import sqlite3
-from contextlib import closing
-from flask import Blueprint, current_app, render_template, request, session
+"""Лабораторная работа №6: JSON-RPC API аренды офисов (PostgreSQL)."""
+import os
+from contextlib import contextmanager
+
+import psycopg2
+from psycopg2.extras import RealDictCursor
+from flask import Blueprint, render_template, request, session
 
 bp = Blueprint('lab6', __name__, template_folder='templates',
                  static_folder='static/lab6', static_url_path='/lab6/static')
+
+
+def db_connect():
+    """Подключиться к той же PostgreSQL-базе, что и в лабораторной №5.
+
+    Параметры берутся из тех же переменных окружения (LAB5_DB_*), которые
+    задаются на хостинге в /etc/backend_web.env, поэтому отдельные креды
+    для lab6 не нужны.
+    """
+    return psycopg2.connect(
+        host=os.environ.get('LAB5_DB_HOST', '127.0.0.1'),
+        port=int(os.environ.get('LAB5_DB_PORT', '5432')),
+        dbname=os.environ.get('LAB5_DB_NAME', 'matvey_mavrin_knowledge_base'),
+        user=os.environ.get('LAB5_DB_USER', 'matvey_mavrin_knowledge_base'),
+        password=os.environ.get('LAB5_DB_PASSWORD', ''),
+        connect_timeout=5,
+    )
+
+
+@contextmanager
+def db_cursor():
+    """Всегда закрывать соединение; commit только при успехе."""
+    conn = db_connect()
+    try:
+        with conn:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                yield cur
+    finally:
+        conn.close()
+
+
+_schema_ready = False
+
+
+def ensure_offices():
+    """Создать таблицу offices и 10 кабинетов при первом обращении к API."""
+    global _schema_ready
+    if _schema_ready:
+        return
+    with db_cursor() as cur:
+        cur.execute('''CREATE TABLE IF NOT EXISTS offices (
+            number INTEGER PRIMARY KEY,
+            tenant TEXT NOT NULL DEFAULT '',
+            price INTEGER NOT NULL CHECK (price > 0)
+        )''')
+        cur.execute('''INSERT INTO offices (number, tenant, price)
+                       SELECT n, '', 900 + n * 3 FROM generate_series(1, 10) AS n
+                       ON CONFLICT (number) DO NOTHING''')
+    _schema_ready = True
 
 
 def current_login():
@@ -34,23 +86,6 @@ def current_login():
     return ''
 
 
-def get_db():
-    path = Path(current_app.config.get(
-        'LAB6_DATABASE', Path(current_app.instance_path) / 'offices.sqlite3'))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(path, timeout=10)
-    db.row_factory = sqlite3.Row
-    with db:
-        db.execute('''CREATE TABLE IF NOT EXISTS offices (
-            number INTEGER PRIMARY KEY,
-            tenant TEXT NOT NULL DEFAULT '',
-            price INTEGER NOT NULL CHECK (price > 0)
-        )''')
-        db.executemany('''INSERT OR IGNORE INTO offices (number, tenant, price)
-                          VALUES (?, '', ?)''',
-                       [(i, 900 + i * 3) for i in range(1, 11)])
-    return db
-
 @bp.route('/lab6/')
 def main():
     return render_template('lab6/lab6.html', login=current_login())
@@ -74,9 +109,10 @@ def api():
 
     method = data['method']
     if method == 'info':
-        with closing(get_db()) as db:
-            rows = db.execute('SELECT * FROM offices ORDER BY number')
-            return success([dict(row) for row in rows])
+        ensure_offices()
+        with db_cursor() as cur:
+            cur.execute('SELECT number, tenant, price FROM offices ORDER BY number')
+            return success([dict(row) for row in cur.fetchall()])
 
     if method not in ('booking', 'cancellation'):
         return error(-32601, 'Method not found')
@@ -94,22 +130,25 @@ def api():
     if type(number) is not int or not 1 <= number <= 10:
         return error(-32602, 'Invalid params')
 
-    with closing(get_db()) as db, db:
-        db.execute('BEGIN IMMEDIATE')
-        office = db.execute('SELECT tenant FROM offices WHERE number = ?',
-                            (number,)).fetchone()
+    ensure_offices()
+    with db_cursor() as cur:
+        # FOR UPDATE — блокировка строки, чтобы два запроса не арендовали
+        # один кабинет одновременно.
+        cur.execute('SELECT tenant FROM offices WHERE number = %s FOR UPDATE',
+                    (number,))
+        office = cur.fetchone()
         if office is None:
             return error(-32602, 'Invalid params')
         if method == 'booking':
             if office['tenant']:
                 return error(2, 'Already booked')
-            db.execute('UPDATE offices SET tenant = ? WHERE number = ?',
-                       (login, number))
+            cur.execute('UPDATE offices SET tenant = %s WHERE number = %s',
+                        (login, number))
         else:
             if not office['tenant']:
                 return error(3, 'Not booked')
             if office['tenant'] != login:
                 return error(4, 'Not your booking')
-            db.execute("UPDATE offices SET tenant = '' WHERE number = ?",
-                       (number,))
+            cur.execute("UPDATE offices SET tenant = '' WHERE number = %s",
+                        (number,))
     return success('success')

@@ -13,6 +13,7 @@ from lab3.routes import bp as lab3_bp
 from lab4.routes import bp as lab4_bp
 from lab5.routes import bp as lab5_bp
 from lab6.lab6 import bp as lab6_bp
+from lab7.lab7 import lab7 as lab7_bp
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
@@ -22,6 +23,7 @@ app.register_blueprint(lab3_bp)
 app.register_blueprint(lab4_bp)
 app.register_blueprint(lab5_bp)
 app.register_blueprint(lab6_bp)
+app.register_blueprint(lab7_bp)
 
 LOG_FILE = Path(__file__).resolve().parent / "access.log"
 
@@ -62,6 +64,7 @@ def index():
     <li><a href="{{ url_for('lab4.home') }}">Лабораторная №4 — Формы (POST), сессии</a></li>
     <li><a href="{{ url_for('lab5.home') }}">Лабораторная №5 — Flask и БД</a></li>
     <li><a href="{{ url_for('lab6.main') }}">Лабораторная №6 — API JSON-RPC</a></li>
+    <li><a href="{{ url_for('lab7.main') }}">Лабораторная №7 — API REST</a></li>
   </ol>
   <footer>© Маврин Матвей Евгеньевич, ФБИ-44, 3 курс, 2026</footer>
 </body></html>""")

@@ -79,3 +79,11 @@ def get_film(id):
     if 0 <= id < len(films):
         return films[id]
     return '', 404
+
+
+@lab7.route('/lab7/rest-api/films/<int:id>', methods=['DELETE'])
+def del_film(id):
+    if 0 <= id < len(films):
+        del films[id]
+        return '', 204
+    return '', 404

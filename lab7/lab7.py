@@ -1,17 +1,21 @@
-"""Лабораторная работа 7: API REST (список фильмов)."""
+"""Лабораторная работа 7: API REST (список фильмов, хранение в PostgreSQL)."""
 
 from datetime import date
 
 from flask import Blueprint, jsonify, render_template, request
+
+from lab5.routes import db_cursor
 
 lab7 = Blueprint('lab7', __name__)
 
 
 @lab7.route('/lab7/')
 def main():
+    ensure_films()
     return render_template('lab7/index.html')
 
 
+# Начальные данные: при первом запуске переносятся в таблицу films.
 films = [
     {
         "title": "Interstellar",
@@ -70,17 +74,31 @@ films = [
     },
 ]
 
-
-@lab7.route('/lab7/rest-api/films/', methods=['GET'])
-def get_films():
-    return jsonify(films)
+_schema_ready = False
 
 
-@lab7.route('/lab7/rest-api/films/<int:id>', methods=['GET'])
-def get_film(id):
-    if 0 <= id < len(films):
-        return films[id]
-    return '', 404
+def ensure_films():
+    """Лениво создать таблицу films и наполнить её начальными данными."""
+    global _schema_ready
+    if _schema_ready:
+        return
+    with db_cursor() as cur:
+        cur.execute("""CREATE TABLE IF NOT EXISTS films (
+            id SERIAL PRIMARY KEY,
+            title TEXT NOT NULL DEFAULT '',
+            title_ru TEXT NOT NULL,
+            year INTEGER NOT NULL,
+            description TEXT NOT NULL
+        )""")
+        cur.execute("SELECT COUNT(*) AS n FROM films")
+        if cur.fetchone()['n'] == 0:
+            for film in films:
+                cur.execute(
+                    "INSERT INTO films (title, title_ru, year, description) "
+                    "VALUES (%s, %s, %s, %s)",
+                    (film['title'], film['title_ru'], film['year'], film['description']),
+                )
+    _schema_ready = True
 
 
 def validate_film(film):
@@ -110,27 +128,75 @@ def validate_film(film):
     return errors
 
 
+@lab7.route('/lab7/rest-api/films/', methods=['GET'])
+def get_films():
+    ensure_films()
+    with db_cursor() as cur:
+        cur.execute("SELECT id, title, title_ru, year, description FROM films ORDER BY id")
+        rows = cur.fetchall()
+    return jsonify([dict(row) for row in rows])
+
+
+@lab7.route('/lab7/rest-api/films/<int:id>', methods=['GET'])
+def get_film(id):
+    ensure_films()
+    with db_cursor() as cur:
+        cur.execute(
+            "SELECT id, title, title_ru, year, description FROM films WHERE id = %s",
+            (id,),
+        )
+        row = cur.fetchone()
+    if row is None:
+        return '', 404
+    return dict(row)
+
+
+@lab7.route('/lab7/rest-api/films/<int:id>', methods=['DELETE'])
+def del_film(id):
+    ensure_films()
+    with db_cursor() as cur:
+        cur.execute("DELETE FROM films WHERE id = %s", (id,))
+        deleted = cur.rowcount
+    if deleted == 0:
+        return '', 404
+    return '', 204
+
+
 @lab7.route('/lab7/rest-api/films/<int:id>', methods=['PUT'])
 def put_film(id):
-    if not 0 <= id < len(films):
-        return '', 404
+    ensure_films()
     film = request.get_json()
     errors = validate_film(film)
     if errors:
         return errors, 400
     if film['title'] == '' and film['title_ru'] != '':
         film['title'] = film['title_ru']
-    films[id] = film
-    return films[id]
+    with db_cursor() as cur:
+        cur.execute(
+            "UPDATE films SET title = %s, title_ru = %s, year = %s, description = %s "
+            "WHERE id = %s",
+            (film['title'], film['title_ru'], int(film['year']), film['description'], id),
+        )
+        updated = cur.rowcount
+    if updated == 0:
+        return '', 404
+    return get_film(id)
 
 
 @lab7.route('/lab7/rest-api/films/', methods=['POST'])
 def add_film():
+    ensure_films()
     film = request.get_json()
     errors = validate_film(film)
     if errors:
         return errors, 400
     if film['title'] == '' and film['title_ru'] != '':
         film['title'] = film['title_ru']
-    films.append(film)
-    return jsonify(len(films) - 1)
+    with db_cursor() as cur:
+        cur.execute(
+            "INSERT INTO films (title, title_ru, year, description) "
+            "VALUES (%s, %s, %s, %s) RETURNING id",
+            (film['title'], film['title_ru'], int(film['year']), film['description']),
+        )
+        new_id = cur.fetchone()['id']
+    return jsonify(new_id)

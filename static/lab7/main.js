@@ -97,7 +97,8 @@ function fillFilmList() {
                 if (films[i].title == films[i].title_ru) {
                     tdTitle.innerText = '';
                 } else {
-                    tdTitle.innerText = films[i].title;
+                    tdTitle.innerText = `(${films[i].title})`;
+                    tdTitle.style.fontStyle = 'italic';
                 }
                 tdTitleRus.innerText = films[i].title_ru;
                 tdYear.innerText = films[i].year;
@@ -117,8 +118,8 @@ function fillFilmList() {
                 tdActions.append(editButton);
                 tdActions.append(delButton);
 
-                tr.append(tdTitle);
                 tr.append(tdTitleRus);
+                tr.append(tdTitle);
                 tr.append(tdYear);
                 tr.append(tdActions);
 

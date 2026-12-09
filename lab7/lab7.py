@@ -1,6 +1,6 @@
 """Лабораторная работа 7: API REST (список фильмов)."""
 
-from flask import Blueprint, render_template, request
+from flask import Blueprint, jsonify, render_template, request
 
 lab7 = Blueprint('lab7', __name__)
 
@@ -88,3 +88,10 @@ def put_film(id):
     film = request.get_json()
     films[id] = film
     return films[id]
+
+
+@lab7.route('/lab7/rest-api/films/', methods=['POST'])
+def add_film():
+    film = request.get_json()
+    films.append(film)
+    return jsonify(len(films) - 1)

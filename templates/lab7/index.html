@@ -44,6 +44,54 @@
         min-height: 18px;
         margin-bottom: 8px;
     }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 16px;
+        background: #ffffff;
+    }
+
+    table th,
+    table td {
+        border: 1px solid #94a3b8;
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    table thead th {
+        background: #1f2937;
+        color: #ffffff;
+    }
+
+    table tbody tr:nth-child(even) {
+        background: #f1f5f9;
+    }
+
+    button {
+        padding: 6px 14px;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        background: #f8fafc;
+        color: #1f2937;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #e2e8f0;
+    }
+
+    table button {
+        padding: 3px 10px;
+        margin-right: 6px;
+        font-size: 14px;
+    }
+
+    .modal button[type="hidden"],
+    .modal .modal-buttons button {
+        margin-right: 8px;
+    }
 </style>
 {%- endblock %}
 

@@ -1,5 +1,7 @@
 """Лабораторная работа 7: API REST (список фильмов)."""
 
+from datetime import date
+
 from flask import Blueprint, jsonify, render_template, request
 
 lab7 = Blueprint('lab7', __name__)
@@ -81,13 +83,41 @@ def get_film(id):
     return '', 404
 
 
+def validate_film(film):
+    """Проверить поля фильма, вернуть словарь ошибок (пустой, если всё верно)."""
+    errors = {}
+
+    title = (film.get('title') or '').strip()
+    title_ru = (film.get('title_ru') or '').strip()
+    if title_ru == '':
+        errors['title_ru'] = 'Заполните русское название'
+    if title == '' and title_ru == '':
+        errors['title'] = 'Заполните хотя бы одно название'
+
+    try:
+        year = int(film.get('year'))
+        if not 1895 <= year <= date.today().year:
+            raise ValueError
+    except (TypeError, ValueError):
+        errors['year'] = f'Укажите год от 1895 до {date.today().year}'
+
+    description = (film.get('description') or '').strip()
+    if description == '':
+        errors['description'] = 'Заполните описание'
+    elif len(description) > 2000:
+        errors['description'] = 'Описание не должно превышать 2000 символов'
+
+    return errors
+
+
 @lab7.route('/lab7/rest-api/films/<int:id>', methods=['PUT'])
 def put_film(id):
     if not 0 <= id < len(films):
         return '', 404
     film = request.get_json()
-    if film['description'] == '':
-        return {'description': 'Заполните описание'}, 400
+    errors = validate_film(film)
+    if errors:
+        return errors, 400
     if film['title'] == '' and film['title_ru'] != '':
         film['title'] = film['title_ru']
     films[id] = film
@@ -97,8 +127,9 @@ def put_film(id):
 @lab7.route('/lab7/rest-api/films/', methods=['POST'])
 def add_film():
     film = request.get_json()
-    if film['description'] == '':
-        return {'description': 'Заполните описание'}, 400
+    errors = validate_film(film)
+    if errors:
+        return errors, 400
     if film['title'] == '' and film['title_ru'] != '':
         film['title'] = film['title_ru']
     films.append(film)

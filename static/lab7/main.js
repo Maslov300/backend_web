@@ -72,8 +72,12 @@ function sendFilm() {
             return resp.json();
         })
         .then(function (errors) {
-            if (errors.description) {
-                document.getElementById('errors').innerText = errors.description;
+            let messages = [];
+            for (let field in errors) {
+                messages.push(errors[field]);
+            }
+            if (messages.length) {
+                document.getElementById('errors').innerText = messages.join('; ');
             }
         });
 }

@@ -125,3 +125,12 @@ def own_article(article_id):
 @login_required
 def edit(article_id):
     return article_form(own_article(article_id))
+
+
+@lab8.route('/delete/<int:article_id>', methods=['POST'])
+@login_required
+def delete(article_id):
+    article = own_article(article_id)
+    db.session.delete(article)
+    db.session.commit()
+    return redirect(url_for('lab8.articles'))

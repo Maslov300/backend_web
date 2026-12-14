@@ -8,6 +8,10 @@
     <p class="article-text">{{ article.text }}</p>
     <div class="actions">
         <a href="{{ url_for('lab8.edit', article_id=article.id) }}">Редактировать</a>
+        <form method="post" action="{{ url_for('lab8.delete', article_id=article.id) }}"
+              onsubmit="return confirm('Удалить статью?')">
+            <button class="danger">Удалить</button>
+        </form>
     </div>
 </article>
 {% else %}

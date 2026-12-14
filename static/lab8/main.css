@@ -1,0 +1,33 @@
+.knowledge, article {
+    padding: 20px 24px;
+    background: white;
+    border: 1px solid #d5dfec;
+    border-radius: 12px;
+    margin: 18px 0;
+}
+.knowledge h1, article h2 { margin: 0 0 10px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.actions form { margin: 0; }
+main button, .primary {
+    background: #174e97;
+    color: white;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font: inherit;
+    margin: 0;
+}
+main button:hover, .primary:hover { background: #11396c; color: white; }
+main .danger { background: #a53030; }
+main input, textarea {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #aab5c3;
+    border-radius: 6px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+textarea { min-height: 160px; resize: vertical; }
+.article-text { white-space: pre-wrap; }
+article, .knowledge { overflow-wrap: anywhere; }

@@ -1,0 +1,15 @@
+{% extends "lab8/index.html" %}
+{% block main %}
+<h1>{{ 'Редактирование статьи' if article.id else 'Новая статья' }}</h1>
+<form method="post" class="vertical-form">
+    <label for="title">Заголовок</label>
+    <input id="title" name="title" maxlength="200" value="{{ request.form.get('title', article.title or '') }}">
+    <label for="text">Текст статьи</label>
+    <textarea id="text" name="text">{{ request.form.get('text', article.text or '') }}</textarea>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="form-actions">
+        <button>Сохранить</button>
+        <a href="{{ url_for('lab8.articles') }}">Отмена</a>
+    </div>
+</form>
+{% endblock %}

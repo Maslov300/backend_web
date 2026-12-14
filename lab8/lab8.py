@@ -90,3 +90,28 @@ def articles():
 def logout():
     logout_user()
     return redirect(url_for('lab8.main'))
+
+
+def article_form(article):
+    error = None
+    if request.method == 'POST':
+        title = request.form.get('title', '').strip()
+        text = request.form.get('text', '').strip()
+        if not title or not text:
+            error = 'Заполните заголовок и текст статьи'
+        elif len(title) > 200:
+            error = 'Заголовок не должен превышать 200 символов'
+        else:
+            article.title = title
+            article.text = text
+            db.session.add(article)
+            db.session.commit()
+            return redirect(url_for('lab8.articles'))
+
+    return render_template('lab8/form.html', article=article, error=error), 400 if error else 200
+
+
+@lab8.route('/create', methods=['GET', 'POST'])
+@login_required
+def create():
+    return article_form(Article(user_id=current_user.id))

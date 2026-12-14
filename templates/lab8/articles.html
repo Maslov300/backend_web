@@ -1,7 +1,7 @@
 {% extends "lab8/index.html" %}
 {% block main %}
 <h1>Мои статьи</h1>
-<p><a href="{{ url_for('lab8.main') }}">База знаний</a></p>
+<p><a href="{{ url_for('lab8.main') }}">База знаний</a> · <a href="{{ url_for('lab8.create') }}">Создать статью</a></p>
 {% for article in articles %}
 <article>
     <h2>{{ article.title }}</h2>

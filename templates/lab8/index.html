@@ -11,7 +11,7 @@
     <nav class="actions">
         {% if current_user.is_authenticated %}
         <a class="primary" href="{{ url_for('lab8.articles') }}">Мои статьи</a>
-        <a href="/lab8/create">Создать статью</a>
+        <a href="{{ url_for('lab8.create') }}">Создать статью</a>
         <form method="post" action="{{ url_for('lab8.logout') }}"><button>Выйти</button></form>
         {% else %}
         <a class="primary" href="{{ url_for('lab8.login') }}">Войти</a>

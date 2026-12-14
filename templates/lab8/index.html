@@ -7,6 +7,8 @@
     {% if not current_user.is_authenticated %}
     <li><a href="/lab8/login">Вход</a></li>
     <li><a href="/lab8/register">Регистрация</a></li>
+    {% else %}
+    <li><form method="post" action="{{ url_for('lab8.logout') }}"><button>Выйти</button></form></li>
     {% endif %}
     <li><a href="/lab8/articles">Список статей</a></li>
     <li><a href="/lab8/create">Создать статью</a></li>

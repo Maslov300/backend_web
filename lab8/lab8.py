@@ -71,7 +71,8 @@ def login():
         error = 'Неверный логин или пароль'
         return render_template('lab8/login.html', error=error), 401
 
-    login_user(user)
+    remember = request.form.get("remember") == "on"
+    login_user(user, remember=remember)
     if request.args.get('next') == url_for('lab8.articles'):
         return redirect(url_for('lab8.articles'))
     return redirect(url_for('lab8.main'))

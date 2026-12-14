@@ -6,6 +6,7 @@
     <input id="login" name="login" value="{{ request.form.get('login', '') }}" maxlength="80">
     <label for="password">Пароль</label>
     <input type="password" id="password" name="password" autocomplete="current-password">
+    <label><input type="checkbox" name="remember"> Запомнить меня</label>
     {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
     <div class="form-actions">
         <button>Войти</button>

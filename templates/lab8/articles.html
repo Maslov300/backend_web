@@ -1,0 +1,13 @@
+{% extends "lab8/index.html" %}
+{% block main %}
+<h1>Мои статьи</h1>
+<p><a href="{{ url_for('lab8.main') }}">База знаний</a></p>
+{% for article in articles %}
+<article>
+    <h2>{{ article.title }}</h2>
+    <p class="article-text">{{ article.text }}</p>
+</article>
+{% else %}
+<p>Статей пока нет.</p>
+{% endfor %}
+{% endblock %}

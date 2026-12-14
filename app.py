@@ -14,7 +14,7 @@ from lab4.routes import bp as lab4_bp
 from lab5.routes import bp as lab5_bp
 from lab6.lab6 import bp as lab6_bp
 from lab7.lab7 import lab7 as lab7_bp
-from lab8.lab8 import lab8 as lab8_bp
+from lab8.lab8 import lab8 as lab8_bp, login_manager
 from db import init_db
 
 app = Flask(__name__)
@@ -28,6 +28,7 @@ app.register_blueprint(lab6_bp)
 app.register_blueprint(lab7_bp)
 app.register_blueprint(lab8_bp)
 init_db(app)
+login_manager.init_app(app)
 
 LOG_FILE = Path(__file__).resolve().parent / "access.log"
 

@@ -1,6 +1,7 @@
 """Лабораторная работа 8. База знаний на Flask и ORM."""
 
 from flask import Blueprint, abort, redirect, render_template, request, url_for
+from flask_login import LoginManager, current_user, login_required, login_user
 from sqlalchemy.exc import IntegrityError
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -8,6 +9,14 @@ from db import db
 from db.models import Article, User
 
 lab8 = Blueprint('lab8', __name__, url_prefix='/lab8')
+login_manager = LoginManager()
+login_manager.login_view = "lab8.login"
+login_manager.login_message = None
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
 
 
 @lab8.route('/')
@@ -46,3 +55,29 @@ def register():
         db.session.rollback()
         return render_template('lab8/register.html', error='Этот логин уже занят'), 409
     return redirect(url_for('lab8.main'))
+
+
+@lab8.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'GET':
+        return render_template('lab8/login.html')
+
+    name, password, error = credentials()
+    if error:
+        return render_template('lab8/login.html', error=error), 400
+    user = User.query.filter_by(login=name).first()
+    if not user or not check_password_hash(user.password_hash, password):
+        error = 'Неверный логин или пароль'
+        return render_template('lab8/login.html', error=error), 401
+
+    login_user(user)
+    if request.args.get('next') == url_for('lab8.articles'):
+        return redirect(url_for('lab8.articles'))
+    return redirect(url_for('lab8.main'))
+
+
+@lab8.route('/articles')
+@login_required
+def articles():
+    items = Article.query.filter_by(user_id=current_user.id).all()
+    return render_template('lab8/articles.html', articles=items)

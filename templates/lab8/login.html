@@ -1,0 +1,15 @@
+{% extends "lab8/index.html" %}
+{% block main %}
+<h1>Вход</h1>
+<form method="post" class="vertical-form">
+    <label for="login">Логин</label>
+    <input id="login" name="login" value="{{ request.form.get('login', '') }}" maxlength="80">
+    <label for="password">Пароль</label>
+    <input type="password" id="password" name="password" autocomplete="current-password">
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="form-actions">
+        <button>Войти</button>
+        <a href="{{ url_for('lab8.main') }}">Отмена</a>
+    </div>
+</form>
+{% endblock %}

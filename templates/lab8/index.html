@@ -2,10 +2,12 @@
 {% block lab %}Лабораторная работа 8. Flask и ORM{% endblock %}
 {% block main %}
 <h1>База знаний</h1>
-<p>Пользователь: anonymous</p>
+<p>Пользователь: {{ current_user.login if current_user.is_authenticated else "anonymous" }}</p>
 <ul class="links">
+    {% if not current_user.is_authenticated %}
     <li><a href="/lab8/login">Вход</a></li>
     <li><a href="/lab8/register">Регистрация</a></li>
+    {% endif %}
     <li><a href="/lab8/articles">Список статей</a></li>
     <li><a href="/lab8/create">Создать статью</a></li>
 </ul>

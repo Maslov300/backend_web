@@ -6,6 +6,11 @@
     <input id="title" name="title" maxlength="200" value="{{ request.form.get('title', article.title or '') }}">
     <label for="text">Текст статьи</label>
     <textarea id="text" name="text">{{ request.form.get('text', article.text or '') }}</textarea>
+    <label>
+        <input type="checkbox" name="is_public"
+               {% if request.form.get('is_public') or (request.method == 'GET' and article.is_public) %}checked{% endif %}>
+        Опубликовать для всех
+    </label>
     {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
     <div class="form-actions">
         <button>Сохранить</button>

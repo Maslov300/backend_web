@@ -1,6 +1,6 @@
 """Лабораторная работа 8. База знаний на Flask и ORM."""
 
-from flask import Blueprint, abort, redirect, render_template, request, url_for
+from flask import Blueprint, redirect, render_template, request, url_for
 from flask_login import LoginManager, current_user, login_required, login_user, logout_user
 from sqlalchemy.exc import IntegrityError
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -81,7 +81,7 @@ def login():
 @lab8.route('/articles')
 @login_required
 def articles():
-    items = Article.query.filter_by(user_id=current_user.id).all()
+    items = Article.query.filter_by(user_id=current_user.id).order_by(Article.id.desc()).all()
     return render_template('lab8/articles.html', articles=items)
 
 
@@ -104,6 +104,7 @@ def article_form(article):
         else:
             article.title = title
             article.text = text
+            article.is_public = 'is_public' in request.form
             db.session.add(article)
             db.session.commit()
             return redirect(url_for('lab8.articles'))
@@ -134,3 +135,9 @@ def delete(article_id):
     db.session.delete(article)
     db.session.commit()
     return redirect(url_for('lab8.articles'))
+
+
+@lab8.route('/public')
+def public():
+    items = Article.query.filter_by(is_public=True).order_by(Article.id.desc()).all()
+    return render_template('lab8/articles.html', articles=items, public=True)

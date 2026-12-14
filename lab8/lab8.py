@@ -141,3 +141,18 @@ def delete(article_id):
 def public():
     items = Article.query.filter_by(is_public=True).order_by(Article.id.desc()).all()
     return render_template('lab8/articles.html', articles=items, public=True)
+
+
+@lab8.route('/search')
+def search():
+    q = request.args.get('q', '').strip()
+    visible = Article.is_public.is_(True)
+    if current_user.is_authenticated:
+        visible = visible | (Article.user_id == current_user.id)
+
+    items = Article.query.filter(visible).order_by(Article.id.desc())
+    if q:
+        term = q.casefold()
+        items = [item for item in items if term in item.title.casefold()
+                 or term in item.text.casefold()]
+    return render_template('lab8/articles.html', articles=items, q=q)

@@ -1,0 +1,5 @@
+<form method="get" action="{{ url_for('lab8.search') }}">
+    <label for="q">Поиск по статьям</label>
+    <input type="search" id="q" name="q" value="{{ q|default('') }}" placeholder="Заголовок или текст">
+    <button>Найти</button>
+</form>

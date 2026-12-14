@@ -1,7 +1,12 @@
 {% extends "lab8/index.html" %}
 {% block main %}
+{% if q is defined %}
+<h1>Результаты поиска</h1>
+{% else %}
 <h1>{{ 'Публичные статьи' if public else 'Мои статьи' }}</h1>
+{% endif %}
 <p><a href="{{ url_for('lab8.main') }}">База знаний</a>{% if current_user.is_authenticated %} · <a href="{{ url_for('lab8.create') }}">Создать статью</a>{% endif %}</p>
+{% include 'lab8/search.html' %}
 {% for article in articles %}
 <article>
     <h2>{{ article.title }}</h2>
@@ -18,6 +23,6 @@
     {% endif %}
 </article>
 {% else %}
-<p>Статей пока нет.</p>
+<p>{{ 'Ничего не найдено.' if q is defined else 'Статей пока нет.' }}</p>
 {% endfor %}
 {% endblock %}

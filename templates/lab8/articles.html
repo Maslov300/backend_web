@@ -6,6 +6,9 @@
 <article>
     <h2>{{ article.title }}</h2>
     <p class="article-text">{{ article.text }}</p>
+    <div class="actions">
+        <a href="{{ url_for('lab8.edit', article_id=article.id) }}">Редактировать</a>
+    </div>
 </article>
 {% else %}
 <p>Статей пока нет.</p>

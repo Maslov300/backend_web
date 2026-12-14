@@ -115,3 +115,13 @@ def article_form(article):
 @login_required
 def create():
     return article_form(Article(user_id=current_user.id))
+
+
+def own_article(article_id):
+    return Article.query.filter_by(id=article_id, user_id=current_user.id).first_or_404()
+
+
+@lab8.route('/edit/<int:article_id>', methods=['GET', 'POST'])
+@login_required
+def edit(article_id):
+    return article_form(own_article(article_id))

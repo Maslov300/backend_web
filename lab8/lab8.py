@@ -54,7 +54,8 @@ def register():
     except IntegrityError:
         db.session.rollback()
         return render_template('lab8/register.html', error='Этот логин уже занят'), 409
-    return redirect(url_for('lab8.main'))
+    login_user(user)
+    return redirect(url_for("lab8.main"))
 
 
 @lab8.route('/login', methods=['GET', 'POST'])

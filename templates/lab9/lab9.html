@@ -60,7 +60,17 @@
         {% endif %}
 
         <section class="lab9-calendar" aria-labelledby="lab9-calendar-title">
-            <h2 id="lab9-calendar-title">Календарь прогулок</h2>
+            <div class="lab9-calendar-head">
+                <h2 id="lab9-calendar-title">Календарь прогулок</h2>
+                <label for="lab9-filter">Показать
+                    <select id="lab9-filter">
+                        <option value="">Все вечера</option>
+                        {% for evening in range(1, 8) %}
+                        <option value="{{ evening }}">Вечер {{ evening }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
             <div class="lab9-days" id="lab9-days">
                 {% for evening in range(1, 8) %}
                 <section class="lab9-day" data-evening="{{ evening }}" aria-labelledby="lab9-day-{{ evening }}">

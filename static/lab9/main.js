@@ -1,6 +1,7 @@
 const lab9 = document.querySelector('.lab9');
 const api = lab9.dataset.api;
 const days = document.querySelectorAll('.lab9-day');
+const filter = document.querySelector('#lab9-filter');
 const form = document.querySelector('#lab9-form');
 const detail = document.querySelector('#lab9-detail');
 const errorBox = document.querySelector('#lab9-error');
@@ -85,6 +86,13 @@ async function refresh() {
         empty.hidden = points.length > 0;
     }
 }
+
+filter.addEventListener('change', () => {
+    const selected = filter.value;
+    for (const day of days) {
+        day.hidden = selected !== '' && day.dataset.evening !== selected;
+    }
+});
 
 async function openDetail(id) {
     feedback();

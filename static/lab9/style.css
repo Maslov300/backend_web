@@ -112,6 +112,16 @@
 }
 .lab9-checkbox input { margin: 0; accent-color: var(--spruce); }
 
+.lab9-calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 12px;
+}
+.lab9-calendar-head h2 { margin: 0; }
+
 .lab9-days {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));

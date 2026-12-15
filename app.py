@@ -15,7 +15,7 @@ from lab5.routes import bp as lab5_bp
 from lab6.lab6 import bp as lab6_bp
 from lab7.lab7 import lab7 as lab7_bp
 from lab8.lab8 import lab8 as lab8_bp, login_manager
-from lab9 import lab9 as lab9_bp
+from lab9.lab9 import lab9 as lab9_bp
 from db import init_db
 
 app = Flask(__name__)

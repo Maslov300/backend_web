@@ -87,7 +87,7 @@ def apply_fields(garland):
     garland.is_public = public
 
 
-@lab9.get('/api/garlands')
+@lab9.route('/api/garlands', methods=['GET'])
 def list_garlands():
     visible = Garland.is_public.is_(True)
     if current_user.is_authenticated:
@@ -98,12 +98,12 @@ def list_garlands():
     return {'garlands': [serialize(garland) for garland in garlands]}
 
 
-@lab9.get('/api/garlands/<int:garland_id>')
+@lab9.route('/api/garlands/<int:garland_id>', methods=['GET'])
 def read_garland(garland_id):
     return serialize(get_garland(garland_id))
 
 
-@lab9.post('/api/garlands')
+@lab9.route('/api/garlands', methods=['POST'])
 def create_garland():
     require_account()
     garland = Garland(user_id=current_user.id)
@@ -116,7 +116,7 @@ def create_garland():
     return payload, 201, {'Location': location}
 
 
-@lab9.put('/api/garlands/<int:garland_id>')
+@lab9.route('/api/garlands/<int:garland_id>', methods=['PUT'])
 def update_garland(garland_id):
     garland = get_garland(garland_id, modify=True)
     apply_fields(garland)
@@ -125,7 +125,7 @@ def update_garland(garland_id):
     return payload
 
 
-@lab9.delete('/api/garlands/<int:garland_id>')
+@lab9.route('/api/garlands/<int:garland_id>', methods=['DELETE'])
 def delete_garland(garland_id):
     garland = get_garland(garland_id, modify=True)
     db.session.delete(garland)

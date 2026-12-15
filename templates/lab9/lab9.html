@@ -60,7 +60,15 @@
         {% endif %}
 
         <section class="lab9-gallery" aria-labelledby="lab9-gallery-title">
-            <h2 id="lab9-gallery-title">Галерея гирлянд</h2>
+            <div class="lab9-gallery-head">
+                <h2 id="lab9-gallery-title">Галерея гирлянд</h2>
+                <label for="lab9-sort">Порядок
+                    <select id="lab9-sort">
+                        <option value="recent">Сначала новые</option>
+                        <option value="count">По числу фонариков</option>
+                    </select>
+                </label>
+            </div>
             <p id="lab9-empty">Загружаем галерею…</p>
             <div class="lab9-cards" id="lab9-cards"></div>
             <noscript>Для работы галереи включите JavaScript.</noscript>

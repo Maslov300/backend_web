@@ -6,8 +6,10 @@ const errorBox = document.querySelector('#lab9-error');
 const statusBox = document.querySelector('#lab9-status');
 const form = document.querySelector('#lab9-form');
 const detail = document.querySelector('#lab9-detail');
+const sort = document.querySelector('#lab9-sort');
 let editingId = null;
 let saving = false;
+let garlands = [];
 
 function feedback(message = '', error = false) {
     errorBox.textContent = error ? message : '';
@@ -83,12 +85,21 @@ function card(garland) {
     return element;
 }
 
-async function refresh() {
-    const { garlands } = await requestJson(api);
-    cards.replaceChildren(...garlands.map(card));
+function renderCards() {
+    const ordered = sort.value === 'count'
+        ? [...garlands].sort((a, b) => a.lantern_count - b.lantern_count)
+        : garlands;
+    cards.replaceChildren(...ordered.map(card));
     empty.textContent = 'Гирлянд пока нет.';
-    empty.hidden = garlands.length > 0;
+    empty.hidden = ordered.length > 0;
 }
+
+async function refresh() {
+    ({ garlands } = await requestJson(api));
+    renderCards();
+}
+
+sort.addEventListener('change', renderCards);
 
 async function openDetail(id) {
     feedback();

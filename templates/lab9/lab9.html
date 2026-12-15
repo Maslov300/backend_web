@@ -1,6 +1,78 @@
 {% extends "base.html" %}
 {% block lab %}Лабораторная работа 9{% endblock %}
+{% block script %}
+<script defer src="{{ url_for('static', filename='lab9/main.js') }}"></script>
+{% endblock %}
 {% block main %}
-<h1>Новогоднее задание от ИИ</h1>
-<p>Здесь будет новогоднее задание от ИИ.</p>
+<section class="lab9" data-api="{{ url_for('lab9.list_garlands') }}">
+    <div class="lab9-hero">
+        <div>
+            <h1>Мастерская новогодних фонариков</h1>
+            <p>Соберите гирлянду из бумажных фонариков и поделитесь ею в галерее.</p>
+        </div>
+        <div class="lab9-lanterns" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+
+    {% if current_user.is_authenticated %}
+    <div class="lab9-account">
+        <span>Вы вошли как <strong>{{ current_user.login }}</strong></span>
+        <form method="post" action="{{ url_for('lab8.logout') }}">
+            <button type="submit" class="lab9-secondary">Выйти</button>
+        </form>
+    </div>
+    {% else %}
+    <div class="lab9-account">
+        <span>Войдите, чтобы собрать свою гирлянду.</span>
+        <div class="lab9-actions">
+            <a class="lab9-button" href="{{ url_for('lab8.login') }}">Войти</a>
+            <a class="lab9-button lab9-secondary" href="{{ url_for('lab8.register') }}">Регистрация</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="lab9-feedback">
+        <p id="lab9-error" class="lab9-error" role="alert" hidden></p>
+        <p id="lab9-status" class="lab9-status" role="status" hidden></p>
+    </div>
+
+    <div class="lab9-layout{% if not current_user.is_authenticated %} lab9-layout-guest{% endif %}">
+        {% if current_user.is_authenticated %}
+        <form id="lab9-form" class="lab9-editor" novalidate>
+            <h2 id="lab9-form-title">Новая гирлянда</h2>
+            <fieldset>
+                <label for="lab9-title">Название</label>
+                <input id="lab9-title" name="title" type="text" minlength="3" maxlength="80"
+                       placeholder="Например, «Тёплый вечер»" required>
+                <label for="lab9-count">Количество фонариков</label>
+                <input id="lab9-count" name="lantern_count" type="number" min="1" max="24"
+                       step="1" placeholder="От 1 до 24" required>
+                <label class="lab9-checkbox">
+                    <input name="is_public" type="checkbox">
+                    Показать в общей галерее
+                </label>
+                <div class="lab9-actions">
+                    <button id="lab9-submit" type="submit">Добавить</button>
+                    <button id="lab9-cancel" class="lab9-secondary" type="button" hidden>Отмена</button>
+                </div>
+            </fieldset>
+        </form>
+        {% endif %}
+
+        <section class="lab9-gallery" aria-labelledby="lab9-gallery-title">
+            <h2 id="lab9-gallery-title">Галерея гирлянд</h2>
+            <p id="lab9-empty">Загружаем галерею…</p>
+            <div class="lab9-cards" id="lab9-cards"></div>
+            <noscript>Для работы галереи включите JavaScript.</noscript>
+        </section>
+    </div>
+
+    <dialog id="lab9-detail" class="lab9-detail" aria-labelledby="lab9-detail-title">
+        <h2 id="lab9-detail-title"></h2>
+        <p id="lab9-detail-count"></p>
+        <p id="lab9-detail-visibility"></p>
+        <form method="dialog">
+            <button>Закрыть</button>
+        </form>
+    </dialog>
+</section>
 {% endblock %}

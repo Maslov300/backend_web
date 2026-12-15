@@ -1,6 +1,84 @@
 {% extends "base.html" %}
 {% block lab %}Лабораторная работа 9{% endblock %}
+{% block script %}
+<script defer src="{{ url_for('static', filename='lab9/main.js') }}"></script>
+{% endblock %}
 {% block main %}
-<h1>Новогоднее задание от ИИ</h1>
-<p>Здесь будет новогоднее задание от ИИ.</p>
+<section class="lab9" data-api="{{ url_for('lab9.list_stops') }}">
+    <div class="lab9-hero">
+        <div>
+            <h1>Семь вечеров у ёлки</h1>
+            <p>Выбери ёлку для прогулки и поделись её адресом.</p>
+        </div>
+        <span class="lab9-tree" aria-hidden="true"></span>
+    </div>
+
+    <div class="lab9-account">
+        {% if current_user.is_authenticated %}
+        <span>Вы вошли как <strong>{{ current_user.login }}</strong></span>
+        <form method="post" action="{{ url_for('lab8.logout') }}">
+            <button type="submit" class="lab9-secondary">Выйти</button>
+        </form>
+        {% else %}
+        <span>Войдите, чтобы добавить ёлку в календарь.</span>
+        <div class="lab9-actions">
+            <a class="lab9-button" href="{{ url_for('lab8.login') }}">Войти</a>
+            <a class="lab9-button lab9-secondary" href="{{ url_for('lab8.register') }}">Регистрация</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <p id="lab9-message" role="status" hidden></p>
+    <p id="lab9-error" role="alert" hidden></p>
+
+    <div class="lab9-layout{% if not current_user.is_authenticated %} lab9-guest{% endif %}">
+        {% if current_user.is_authenticated %}
+        <form id="lab9-form" class="lab9-editor" novalidate>
+            <h2 id="lab9-form-title">Добавить ёлку</h2>
+            <fieldset>
+                <label for="lab9-title">Название</label>
+                <input id="lab9-title" name="title" type="text" minlength="3" maxlength="60" required>
+                <label for="lab9-address">Адрес</label>
+                <input id="lab9-address" name="address" type="text" minlength="5" maxlength="120" required>
+                <label for="lab9-evening">Вечер</label>
+                <select id="lab9-evening" name="evening">
+                    {% for evening in range(1, 8) %}
+                    <option value="{{ evening }}">{{ evening }}</option>
+                    {% endfor %}
+                </select>
+                <label class="lab9-checkbox">
+                    <input type="checkbox" name="is_public">
+                    Опубликовать адрес
+                </label>
+                <div class="lab9-actions">
+                    <button id="lab9-submit" type="submit">Добавить</button>
+                    <button id="lab9-cancel" class="lab9-secondary" type="button" hidden>Отмена</button>
+                </div>
+            </fieldset>
+        </form>
+        {% endif %}
+
+        <section class="lab9-calendar" aria-labelledby="lab9-calendar-title">
+            <h2 id="lab9-calendar-title">Календарь прогулок</h2>
+            <div class="lab9-days" id="lab9-days">
+                {% for evening in range(1, 8) %}
+                <section class="lab9-day" data-evening="{{ evening }}" aria-labelledby="lab9-day-{{ evening }}">
+                    <h3 id="lab9-day-{{ evening }}">Вечер {{ evening }}</h3>
+                    <div class="lab9-stops"></div>
+                    <p class="lab9-empty">Загружаем точки…</p>
+                </section>
+                {% endfor %}
+            </div>
+            <noscript>Для работы календаря нужен JavaScript.</noscript>
+        </section>
+    </div>
+
+    <dialog id="lab9-detail" class="lab9-detail" aria-labelledby="lab9-detail-title">
+        <h2 id="lab9-detail-title"></h2>
+        <p id="lab9-detail-evening"></p>
+        <p id="lab9-detail-address"></p>
+        <p id="lab9-detail-visibility"></p>
+        <form method="dialog"><button>Закрыть</button></form>
+    </dialog>
+</section>
 {% endblock %}

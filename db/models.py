@@ -21,3 +21,20 @@ class Article(db.Model):
     text = db.Column(db.Text, nullable=False)
     is_public = db.Column(db.Boolean, nullable=False, default=False)
     author = db.relationship(User)
+
+
+class TreeStop(db.Model):
+    __tablename__ = 'lab9_tree_stops'
+    __table_args__ = (
+        db.CheckConstraint('evening BETWEEN 1 AND 7', name='lab9_tree_stops_evening_check'),
+        db.UniqueConstraint('user_id', 'evening', name='lab9_tree_stops_owner_evening_key'),
+    )
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('lab8_users.id'), nullable=False)
+    title = db.Column(db.String(60), nullable=False)
+    address = db.Column(db.String(120), nullable=False)
+    evening = db.Column(db.SmallInteger, nullable=False)
+    is_public = db.Column(db.Boolean, nullable=False, default=False)
+
+    author = db.relationship(User, backref='tree_stops')

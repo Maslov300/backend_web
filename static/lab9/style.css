@@ -1,0 +1,184 @@
+.lab9 {
+    --spruce: #164b3d;
+    --ink: #19332c;
+    --muted: #4c655c;
+    --line: #d8e2d9;
+    --light: #fffdf6;
+    --yellow: #f9d68c;
+    color: var(--ink);
+}
+
+.lab9 [hidden] { display: none !important; }
+
+.lab9-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 192px;
+    box-sizing: border-box;
+    padding: 28px 36px;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at 85% 40%, #3b7059, transparent 53%), #163b32;
+    color: #fffdf6;
+}
+
+.lab9-hero h1 {
+    margin: 0;
+    font: 600 clamp(2.1rem, 5vw, 3.8rem)/1.02 Georgia, serif;
+}
+
+.lab9-hero p { margin: 14px 0 0; color: #e6efe8; }
+
+.lab9-tree {
+    display: block;
+    flex: 0 0 140px;
+    height: 131px;
+    margin-right: 20px;
+    background: linear-gradient(145deg, #fdeabd, #e1ac58);
+    clip-path: polygon(50% 0, 76% 32%, 64% 32%, 87% 62%, 73% 62%, 100% 89%,
+        56% 89%, 56% 100%, 44% 100%, 44% 89%, 0 89%, 27% 62%, 13% 62%,
+        36% 32%, 24% 32%);
+}
+
+.lab9-account,
+.lab9-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px 10px;
+}
+
+.lab9-account {
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.lab9-layout {
+    display: grid;
+    grid-template-columns: minmax(225px, 268px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+.lab9-guest { grid-template-columns: 1fr; }
+.lab9 h2 { margin: 0 0 13px; font: 600 1.65rem/1.16 Georgia, serif; }
+
+.lab9-editor,
+.lab9-day,
+.lab9-detail {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--light);
+}
+
+.lab9-editor { display: block; padding: 17px; }
+.lab9-editor fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.lab9-editor label { font-size: .9rem; font-weight: 600; }
+
+.lab9-editor input:not([type="checkbox"]),
+.lab9 select {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 8px 9px;
+    border: 1px solid #afc0b5;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.lab9-editor input:not([type="checkbox"]) { margin-bottom: 4px; }
+
+.lab9-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 3px 0 6px;
+}
+.lab9-checkbox input { margin: 0; accent-color: var(--spruce); }
+
+.lab9-days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 10px;
+}
+
+.lab9-day {
+    min-width: 0;
+    padding: 12px 14px;
+    overflow-wrap: anywhere;
+}
+
+.lab9-day h3 {
+    margin: 0 0 8px;
+    color: #285447;
+    font: 600 1.17rem/1.17 Georgia, serif;
+}
+.lab9-stop + .lab9-stop { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); }
+.lab9-stop h4 { margin: 0; font-size: 1rem; }
+.lab9-stop p { margin: 3px 0 6px; }
+.lab9-empty, .lab9-visibility { margin: 0; color: var(--muted); font-size: .86rem; }
+
+.lab9 button,
+.lab9 .lab9-button {
+    margin: 0;
+    padding: 6px 9px;
+    border: 1px solid var(--spruce);
+    border-radius: 7px;
+    background: var(--spruce);
+    color: #fff;
+    font: 600 .82rem/1.35 Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.lab9 :is(button, .lab9-button):hover { filter: brightness(.91); }
+.lab9 button:disabled { opacity: .6; cursor: wait; }
+.lab9 .lab9-secondary { border-color: #b6c7bf; background: #eff5ef; color: #143b33; }
+.lab9 .lab9-danger { border-color: #e4c0b9; background: #fff2ec; color: #88291e; }
+.lab9 :is(button, a, input, select):focus-visible {
+    outline: 2px solid #996019;
+    outline-offset: 3px;
+}
+
+#lab9-error, #lab9-message {
+    margin: 12px 0 0;
+    padding: 9px 13px;
+    border-radius: 8px;
+}
+#lab9-error { background: #ffebe6; color: #8d291e; }
+#lab9-message { background: #e6f4ea; color: #1d5b3b; }
+
+.lab9-detail {
+    box-sizing: border-box;
+    width: min(460px, calc(100% - 28px));
+    padding: 22px;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+.lab9-detail::backdrop { background: #132d29b0; }
+
+@media (max-width: 740px) {
+    .lab9-layout { grid-template-columns: 1fr; }
+    .lab9-hero { padding: 24px; min-height: 165px; }
+    .lab9-tree { display: none; }
+}
+
+@media (max-width: 500px) {
+    .lab9-days { grid-template-columns: 1fr; }
+}

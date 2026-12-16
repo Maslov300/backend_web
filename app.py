@@ -16,6 +16,7 @@ from lab6.lab6 import bp as lab6_bp
 from lab7.lab7 import lab7 as lab7_bp
 from lab8.lab8 import lab8 as lab8_bp, login_manager
 from lab9.lab9 import lab9 as lab9_bp
+from rgz.rgz import rgz as rgz_bp
 from db import init_db
 
 app = Flask(__name__)
@@ -29,6 +30,7 @@ app.register_blueprint(lab6_bp)
 app.register_blueprint(lab7_bp)
 app.register_blueprint(lab8_bp)
 app.register_blueprint(lab9_bp)
+app.register_blueprint(rgz_bp)
 init_db(app)
 login_manager.init_app(app)
 
@@ -75,6 +77,7 @@ def index():
     <li><a href="{{ url_for('lab8.main') }}">Лабораторная №8 — Flask и ORM</a></li>
     <li><a href="{{ url_for('lab9.main') }}">Лабораторная №9 — Новогоднее задание от ИИ</a></li>
   </ol>
+  <p><a href="{{ url_for('rgz.main') }}">РГЗ — каталог книг</a></p>
   <footer>© Маврин Матвей Евгеньевич, ФБИ-44, 3 курс, 2026</footer>
 </body></html>""")
 

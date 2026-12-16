@@ -38,3 +38,19 @@ class TreeStop(db.Model):
     is_public = db.Column(db.Boolean, nullable=False, default=False)
 
     author = db.relationship(User, backref='tree_stops')
+
+
+class CatalogBook(db.Model):
+    __tablename__ = 'rgz_books'
+    __table_args__ = (
+        db.CheckConstraint('pages BETWEEN 1 AND 99999', name='rgz_books_pages_check'),
+    )
+
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(180), nullable=False)
+    author = db.Column(db.String(160), nullable=False)
+    pages = db.Column(db.Integer, nullable=False)
+    publisher = db.Column(db.String(180), nullable=False)
+    cover_url = db.Column(db.String(600), nullable=False)
+    source_id = db.Column(db.String(24), unique=True)
+    source_url = db.Column(db.String(300))

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Книжная полка{% endblock %} · Маврин Матвей</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='rgz/main.css') }}">
+    <script defer src="{{ url_for('static', filename='rgz/main.js') }}"></script>
+</head>
+<body class="rgz-site">
+    <header class="rgz-header">
+        <div class="rgz-width rgz-header-inner">
+            <a class="rgz-brand" href="{{ url_for('rgz.main') }}">Книжная полка</a>
+            <nav aria-label="Навигация каталога">
+                <a href="{{ url_for('index') }}">Все работы</a>
+            </nav>
+        </div>
+    </header>
+    <main class="rgz-width">
+        {% block main %}{% endblock %}
+    </main>
+    <footer class="rgz-width rgz-footer">
+        <p>Маврин Матвей Евгеньевич · ФБИ-44</p>
+        <a href="https://openlibrary.org/">Метаданные и обложки Open Library</a>
+    </footer>
+</body>
+</html>

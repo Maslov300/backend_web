@@ -204,3 +204,25 @@
     .rgz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rgz-cover { height: 170px; }
 }
+
+.rgz-nav-button {
+    border-color: #e8c5bb;
+    background: transparent;
+}
+
+.rgz-add { display: inline-block; margin-top: 12px; }
+.rgz-book-actions { gap: 7px 12px; margin-top: 9px; font-size: .83rem; }
+.rgz-success { background: #e7efe4; color: #295139; }
+.rgz-danger { background: #862b2f; color: #fff; }
+
+.rgz-form {
+    display: grid;
+    gap: 12px;
+    max-width: 520px;
+    padding: 18px;
+    border: 1px solid var(--rgz-line);
+    border-radius: 12px;
+    background: var(--rgz-surface);
+}
+.rgz-form h2 { margin: 0; font: 600 1.4rem Georgia, serif; }
+.rgz-form p { margin: 0; }

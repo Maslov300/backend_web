@@ -1,0 +1,13 @@
+{% extends "rgz/base.html" %}
+{% block title %}Удалить книгу{% endblock %}
+{% block main %}
+<section class="rgz-intro">
+    <h1>Удалить книгу?</h1>
+    <p>Из каталога будет удалено издание «{{ book.title }}».</p>
+</section>
+<form method="post" class="rgz-actions">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="rgz-danger">Удалить книгу</button>
+    <a href="{{ url_for('rgz.main') }}">Отмена</a>
+</form>
+{% endblock %}

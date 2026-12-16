@@ -13,10 +13,22 @@
             <a class="rgz-brand" href="{{ url_for('rgz.main') }}">Книжная полка</a>
             <nav aria-label="Навигация каталога">
                 <a href="{{ url_for('index') }}">Все работы</a>
+                {% if rgz_admin %}
+                <a href="{{ url_for('rgz.admin.account') }}">Аккаунт</a>
+                <form method="post" action="{{ url_for('rgz.admin.logout') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="rgz-nav-button" type="submit">Выйти</button>
+                </form>
+                {% else %}
+                <a href="{{ url_for('rgz.admin.login') }}">Вход администратора</a>
+                {% endif %}
             </nav>
         </div>
     </header>
     <main class="rgz-width">
+        {% for message in get_flashed_messages(category_filter=['rgz-success']) %}
+        <p class="rgz-message rgz-success" role="status">{{ message }}</p>
+        {% endfor %}
         {% block main %}{% endblock %}
     </main>
     <footer class="rgz-width rgz-footer">

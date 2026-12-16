@@ -1,0 +1,9 @@
+{% extends "rgz/base.html" %}
+{% block title %}Ошибка {{ error.code }}{% endblock %}
+{% block main %}
+<section class="rgz-intro">
+    <h1>Ошибка {{ error.code }}</h1>
+    <p>{{ error.description }}</p>
+</section>
+<a href="{{ url_for('rgz.main') }}">Вернуться в каталог</a>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "rgz/base.html" %}
+{% block title %}Вход администратора{% endblock %}
+{% block main %}
+<section class="rgz-intro">
+    <h1>Вход администратора</h1>
+</section>
+{% if error %}<p role="alert" class="rgz-message rgz-error">{{ error }}</p>{% endif %}
+<form method="post" class="rgz-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="rgz-field">
+        <label for="login">Логин</label>
+        <input id="login" name="login" value="{{ login }}" maxlength="48" autocomplete="username" required>
+    </div>
+    <div class="rgz-field">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" maxlength="128"
+               autocomplete="current-password" required>
+    </div>
+    <div class="rgz-actions">
+        <button type="submit">Войти</button>
+        <a href="{{ url_for('rgz.main') }}">Вернуться в каталог</a>
+    </div>
+</form>
+{% endblock %}
